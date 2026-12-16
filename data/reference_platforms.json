@@ -1,0 +1,12 @@
+[
+  {"name": "Google", "url": "https://www.google.com"},
+  {"name": "PayPal", "url": "https://www.paypal.com"},
+  {"name": "Microsoft", "url": "https://www.microsoft.com"},
+  {"name": "Apple", "url": "https://www.apple.com"},
+  {"name": "Amazon", "url": "https://www.amazon.com"},
+  {"name": "GitHub", "url": "https://github.com"},
+  {"name": "LinkedIn", "url": "https://www.linkedin.com"},
+  {"name": "Netflix", "url": "https://www.netflix.com"},
+  {"name": "Adobe", "url": "https://www.adobe.com"},
+  {"name": "Dropbox", "url": "https://www.dropbox.com"}
+]

@@ -1,0 +1,97 @@
+import asyncio
+
+from app import create_app
+from app.engine.decision_engine import DecisionEngine
+from app.layers.layer3_db import repository
+
+
+class TestConfig:
+    TESTING = True
+    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    CACHE_TTL_SECONDS = 86400
+
+
+class FakeClassifier:
+    def __init__(self, score):
+        self.score = score
+        self.feature_names = ("url_length",)
+        self.model = None
+
+    def predict(self, _features):
+        return {"ml_score": self.score, "ml_probability": self.score / 100}
+
+
+def feature_loader(_url):
+    return {"url_length": 20}
+
+
+def test_confirmed_entry_short_circuits_model():
+    app = create_app(TestConfig)
+    with app.app_context():
+        repository.report("https://confirmed.test", tier="CONFIRMED")
+        result = DecisionEngine(FakeClassifier(1), feature_loader=feature_loader).scan("https://confirmed.test")
+
+        assert result["verdict"] == "PHISHING"
+        assert result["recommended_action"] == "BLOCK"
+        assert result["final_score"] == 100.0
+        assert result["processing_path"] == ["cache_miss", "db_override"]
+
+
+def test_high_confidence_l1_skips_visual_layer_and_caches():
+    app = create_app(TestConfig)
+    with app.app_context():
+        engine = DecisionEngine(FakeClassifier(99), visual_analyser=lambda _url: {"cnn_score": 40}, feature_loader=feature_loader)
+        first = engine.scan("https://high-confidence.test")
+        second = engine.scan("https://high-confidence.test")
+
+        assert first["verdict"] == "PHISHING"
+        assert first["recommended_action"] == "BLOCK"
+        assert "L1_confidence_gate" in first["processing_path"]
+        assert second["cached"] is True
+        assert second["processing_path"] == ["cache_hit"]
+
+
+def test_ambiguous_l1_uses_weighted_visual_fusion():
+    app = create_app(TestConfig)
+    with app.app_context():
+        engine = DecisionEngine(FakeClassifier(50), visual_analyser=lambda _url: {"cnn_score": 80}, feature_loader=feature_loader)
+        result = engine.scan("https://ambiguous.test")
+
+        assert result["final_score"] == 49.0
+        assert result["verdict"] == "SUSPICIOUS"
+        assert result["layer_scores"]["cnn_score"] == 80.0
+        assert result["visual_analysis"]["stage"] == "cnn"
+
+
+def test_force_visual_runs_layer_two_for_high_confidence_l1():
+    app = create_app(TestConfig)
+    with app.app_context():
+        engine = DecisionEngine(FakeClassifier(99), visual_analyser=lambda _url: {"cnn_score": 20}, feature_loader=feature_loader)
+        result = engine.scan("https://forced-visual.test", force_visual=True)
+        assert "L2_visual_forced" in result["processing_path"]
+        assert result["layer_scores"]["cnn_score"] == 20.0
+
+
+def test_unavailable_visual_layer_does_not_downgrade_l1_score():
+    app = create_app(TestConfig)
+    with app.app_context():
+        engine = DecisionEngine(
+            FakeClassifier(99),
+            visual_analyser=lambda _url: {"stage": "unavailable", "cnn_score": 0.0},
+            feature_loader=feature_loader,
+        )
+        result = engine.scan("https://unavailable-visual.test", force_visual=True)
+
+        assert result["final_score"] == 99.0
+        assert result["verdict"] == "PHISHING"
+        assert result["visual_analysis"]["stage"] == "unavailable"
+        assert "L2_unavailable_fallback" in result["processing_path"]
+
+
+def test_scan_endpoint_reports_missing_production_model():
+    app = create_app(TestConfig)
+    response = app.test_client().post("/scan", json={"url": "https://example.test"})
+
+    assert response.status_code == 503
+    assert response.get_json()["error"] == "MODEL_UNAVAILABLE"

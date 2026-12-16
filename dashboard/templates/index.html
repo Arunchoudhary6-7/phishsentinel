@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishSentinel / command center</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="PhishSentinel home">
+        <span class="brand-mark">PS</span>
+        <span><strong>PhishSentinel</strong><small>threat intelligence / alpha</small></span>
+      </a>
+      <div class="system-state"><span class="pulse"></span><span id="system-status">checking system</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">URL intelligence workspace</p>
+          <h1>See the signals<br><em>before they bite.</em></h1>
+          <p class="lede">A clear first pass across structure, security, and identity signals. The detection stack grows from here.</p>
+        </div>
+        <div class="signal-orbit" aria-hidden="true">
+          <span class="orbit-ring ring-one"></span><span class="orbit-ring ring-two"></span>
+          <span class="orbit-core">22<br><small>signals</small></span>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel scan-panel">
+          <div class="panel-heading"><div><span class="panel-index">01</span><h2>Inspect a URL</h2></div><span class="live-tag">LIVE</span></div>
+          <form id="scan-form">
+            <label for="url-input">Target address</label>
+            <div class="input-row"><input id="url-input" name="url" type="url" value="https://google.com/account/login" placeholder="https://example.com" required><button type="submit">Analyze <span>↗</span></button></div>
+            <div class="test-actions"><button id="clear-cache-button" type="button">Clear cached result</button><span class="test-note">Analyze runs URL and visual checks together.</span></div>
+          </form>
+          <div id="scan-state" class="scan-state">Ready for a target.</div>
+          <div id="runtime-state" class="runtime-state">checking model runtime...</div>
+          <div id="scan-result" class="scan-result hidden">
+            <div class="scan-result-main"><span id="scan-verdict" class="verdict-badge">WAITING</span><div><strong id="scan-score">0.00</strong><span>threat score / 100</span></div><div><strong id="scan-action">ALLOW</strong><span>recommended action</span></div></div>
+            <div class="scan-meta"><span id="scan-layers">L1 -- · L2 -- · DB --</span><span id="scan-cache">not cached</span><span id="scan-shap">SHAP --</span><span id="scan-visual">visual --</span></div>
+            <div class="path-row"><span>processing path</span><code id="scan-path">--</code></div>
+          </div>
+          <section id="visual-evidence" class="visual-evidence hidden">
+            <div class="evidence-heading"><div><span class="result-kicker">VISUAL EVIDENCE</span><h3>Captured page</h3></div><span id="visual-evidence-state" class="evidence-state">ready</span></div>
+            <div class="evidence-frame"><img id="visual-screenshot" alt="Captured webpage screenshot"><div id="visual-empty" class="visual-empty">Run the visual layer to capture the page.</div></div>
+          </section>
+          <div id="result" class="result hidden">
+            <div class="result-head"><div><span class="result-kicker">FEATURE EXTRACTION</span><h3 id="result-title">Signal report</h3></div><span id="result-count" class="count-badge">22 / 22</span></div>
+            <div id="feature-groups" class="feature-groups"></div>
+          </div>
+        </div>
+
+        <aside class="side-column">
+          <div class="panel stats-panel">
+            <div class="panel-heading"><div><span class="panel-index">02</span><h2>Collective memory</h2></div></div>
+            <div class="stat-grid"><div><strong id="stat-total">0</strong><span>reported URLs</span></div><div><strong id="stat-confirmed">0</strong><span>confirmed</span></div><div><strong id="stat-community">0</strong><span>community</span></div><div><strong id="stat-bot">0</strong><span>bot detected</span></div></div>
+          </div>
+          <div class="panel report-panel">
+            <div class="panel-heading"><div><span class="panel-index">03</span><h2>Share a threat</h2></div></div>
+            <p>Flag the current target to add it to the shared repository.</p>
+            <button id="report-button" class="secondary-button" type="button" disabled>Report detected phishing <span>+</span></button>
+            <div id="report-state" class="report-state"></div>
+          </div>
+          <div class="panel bot-panel">
+            <div class="panel-heading"><div><span class="panel-index">04</span><h2>Bot signal check</h2></div></div>
+            <form id="bot-form"><label for="bot-domain">Certificate domain</label><div class="bot-input"><input id="bot-domain" type="text" value="g00gle-verify.tk"><button type="submit">Score</button></div></form>
+            <div id="bot-state" class="report-state">Ready to score a domain.</div>
+            <div id="bot-result" class="bot-result hidden"></div>
+            <button id="bot-process-button" class="secondary-button" type="button">Run full bot pipeline</button>
+            <div id="bot-recent" class="bot-recent">No bot detections recorded.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-heading"><div><span class="panel-index">05</span><h2>Recent reports</h2></div><button id="refresh-button" class="icon-button" type="button" title="Refresh reports">↻</button></div>
+        <div id="history-list" class="history-list"><div class="empty-state">No reports yet. Your first analysis will appear here when reported.</div></div>
+      </section>
+    </main>
+    <footer><span>PHISHSENTINEL / 2026</span><span>layer 1 · feature intelligence</span></footer>
+  </div>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

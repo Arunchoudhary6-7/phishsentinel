@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PhishSentinel</title><link rel="stylesheet" href="popup.css"></head>
+<body><main>
+  <header><strong>PhishSentinel</strong><span>URL scan</span></header>
+  <p id="current-url" class="url">No scanned page.</p>
+  <section id="state" class="state">Waiting for a scan.</section>
+  <dl><div><dt>Score</dt><dd id="score">--</dd></div><div><dt>Action</dt><dd id="action">--</dd></div><div><dt>Layers</dt><dd id="layers">--</dd></div></dl>
+  <button id="report" type="button" disabled>Report detected phishing</button><p id="report-state" class="hint"></p>
+</main><script src="popup.js"></script></body></html>

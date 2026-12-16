@@ -1,0 +1,23 @@
+#                                COMPARISON OF PHISHING DETECTION ALGORITHMS REPORTED IN THE LITERATURE                                                                                     #                   
+
+*NR (Not Reported)
+
+| Study            | Year | Algorithm            | Dataset             | Dataset Size | Accuracy (%) | Precision (%) | Recall (%) | F1-score (%) |      AUC | Remarks                       |
+| ---------------- | ---- | -------------------- | ------------------- | -----------: | -----------: | ------------: | ---------: | -----------: | -------: | ----------------------------- |
+| Zamir et al.     | 2020 | Random Forest        | URL                 |       10,000 |    **93.20** |            NR |         NR |           NR |       NR | Best among RF, SVM, DT, NB    |
+| Saha et al.      | 2020 | 1D CNN               | URL                 |       20,000 |    **95.30** |            NR |         NR |           NR |       NR | Character-level CNN           |
+| Maneriker et al. | 2021 | URLTran (BERT)       | URL                 |   28,000,000 |    **97.40** |            NR |         NR |           NR |       NR | Transformer-based             |
+| Karim et al.     | 2023 | Hybrid ML            | URL                 |       96,018 |    **97.80** |            NR |         NR |           NR |       NR | URL + WHOIS + Reputation      |
+| Alnemari et al.  | 2023 | DNS ML               | DNS                 |       50,000 |    **96.40** |            NR |         NR |           NR |       NR | Detects domains within 24 h   |
+| Sahingoz et al.  | 2024 | DePhiDes             | URL                 |      150,000 |    **98.20** |            NR |         NR |           NR |       NR | CNN + Reputation              |
+| Said et al.      | 2024 | CNN + Self-Attention | Website Screenshots |       80,000 |    **98.70** |            NR |         NR |           NR |       NR | Highest visual-model accuracy |
+| He et al.        | 2024 | Tiny-BERT            | URL                 |      120,000 |    **98.10** |            NR |         NR |           NR |       NR | 15 ms inference               |
+| Alsuqayh et al.  | 2024 | SHAP Hybrid          | URL                 |       70,000 |    **97.90** |            NR |         NR |           NR |       NR | Explainable AI                |
+| Bolton Study     | —    | XGBoost              | Email               |      ~49,000 |    **98.58** |     **99.00** |  **98.00** |    **98.50** |       NR | Best performer                |
+| Bolton Study     | —    | Random Forest        | Email               |      ~49,000 |    **98.52** |     **98.00** |  **99.00** |    **98.50** |       NR | Second best                   |
+| Bolton Study     | —    | Logistic Regression  | Email               |      ~49,000 |    **97.05** |     **97.00** |  **97.00** |    **97.00** |       NR | Baseline                      |
+| Bolton Study     | —    | Decision Tree        | Email               |      ~49,000 |    **96.44** |     **96.00** |  **97.00** |    **96.50** |       NR | Lowest among compared models  |
+| Kaggle URL Study | —    | XGBoost              | URL                 |       11,430 |    **96.60** |            NR |         NR |           NR |       NR | Best reported model           |
+| PhiUSIIL Study   | —    | ANN                  | URL                 |      235,795 |    **98.58** |     **97.80** |  **97.66** |    **97.65** | **0.98** | Highest on this dataset       |
+| Shukla et al.    | 2025 | Random Forest        | Email               |           NR |    **99.57** |            NR |         NR |           NR |       NR | Highest email accuracy        |
+| Shukla et al.    | 2025 | XGBoost              | URL                 |           NR |    **99.83** |            NR |         NR |           NR |       NR | Highest URL accuracy          |

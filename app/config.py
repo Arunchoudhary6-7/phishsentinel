@@ -1,0 +1,23 @@
+import os
+from pathlib import Path
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+class Config:
+    SQLALCHEMY_DATABASE_URI = os.getenv(
+        "DATABASE_URL",
+        f"sqlite:///{PROJECT_ROOT / 'instance' / 'phishsentinel.db'}",
+    )
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    RATELIMIT_DEFAULT = "60 per minute"
+    RATELIMIT_STORAGE_URI = os.getenv("RATELIMIT_STORAGE_URI", "memory://")
+    CACHE_TTL_SECONDS = 24 * 60 * 60
+    L1_HIGH_CONFIDENCE = 0.95
+    L1_LOW_CONFIDENCE = 0.05
+    SAFE_THRESHOLD = 30
+    PHISHING_THRESHOLD = 70
+    L1_MODEL_PATH = PROJECT_ROOT / "models" / "xgboost_calibrated.pkl"
+    L2_REFERENCE_PATH = PROJECT_ROOT / "models" / "reference_embeddings.pkl"
+    COMMUNITY_CONFIRMATION_REPORTS = 3
