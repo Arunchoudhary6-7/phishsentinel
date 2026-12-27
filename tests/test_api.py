@@ -77,6 +77,9 @@ def test_api_scan_fuses_layers_and_returns_cached_result(monkeypatch):
     second_body = second.get_json()
     assert second_body["cached"] is True
     assert second_body["processing_path"] == ["cache_hit"]
+    for field in ("recommended_action", "shap_values", "visual_analysis", "features", "layer_scores"):
+        assert second_body[field] == first_body[field]
+    assert first_body["features"] == {"url_length": 20}
 
 
 def test_api_bot_score_and_recent_activity_contracts():

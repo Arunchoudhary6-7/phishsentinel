@@ -55,9 +55,12 @@ class DecisionEngine:
             return result
 
         cached = cache.get_cached(normalized_url)
-        if cached:
+        if cached and "recommended_action" in cached and "features" in cached and (
+            not force_visual or cached.get("force_visual")
+        ):
             cached["cached"] = True
             cached["processing_path"] = ["cache_hit"]
+            cached["scan_time_ms"] = round((perf_counter() - started) * 1000, 2)
             return cached
 
         if self.classifier is None:
@@ -95,6 +98,8 @@ class DecisionEngine:
             shap_values=shap_values,
             started=started,
         )
+        result["features"] = features
+        result["force_visual"] = force_visual
         cache.set_cached(normalized_url, result)
         return result
 
@@ -130,5 +135,6 @@ class DecisionEngine:
             "shap_values": shap_values,
             "processing_path": processing_path,
             "cached": False,
+            "features": None,
             "scan_time_ms": round((perf_counter() - started) * 1000, 2),
         }

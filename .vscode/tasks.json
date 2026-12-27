@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "PhishSentinel: local dashboard",
+			"type": "shell",
+			"command": "& '${workspaceFolder}\\.venv\\Scripts\\python.exe' -m flask --app run:app run --host 127.0.0.1 --port 5000",
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

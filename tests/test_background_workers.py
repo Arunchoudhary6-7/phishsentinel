@@ -2,7 +2,7 @@ import os
 
 import pytest
 
-from app.layers.layer4_bot.scheduler import create_certspotter_job, create_resweep_scheduler
+from app.layers.layer4_bot.scheduler import create_certspotter_job, create_certspotter_processing_job, create_resweep_scheduler
 
 
 def test_scheduler_factory_is_explicit_when_dependency_missing():
@@ -27,6 +27,22 @@ def test_certspotter_job_passes_payload_to_handler(monkeypatch):
     job = create_certspotter_job("https://certspotter.test", received.append)
     job()
     assert received == [{"certificates": []}]
+
+
+def test_certspotter_processing_job_uses_layer4_handler(monkeypatch):
+    async def fake_poll(_url):
+        return [{"dns_names": ["example.org"]}]
+
+    monkeypatch.setattr("app.layers.layer4_bot.certstream_listener.poll_certspotter", fake_poll)
+    received = []
+    monkeypatch.setattr(
+        "app.layers.layer4_bot.certstream_listener.process_certspotter_payload",
+        lambda payload, **kwargs: received.append((payload, kwargs)) or ["processed"],
+    )
+    result = create_certspotter_processing_job("https://certspotter.test", scan="scan")()
+    assert result == ["processed"]
+    assert received[0][0] == [{"dns_names": ["example.org"]}]
+    assert received[0][1]["scan"] == "scan"
 
 
 def test_celery_factory_is_explicit_when_dependency_missing():

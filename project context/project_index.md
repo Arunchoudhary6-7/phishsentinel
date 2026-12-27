@@ -23,7 +23,7 @@
 
 ## 🗂️ Workspace
 
-- **Project Root**: `c:\Users\TUF DASH 15\Desktop\project`
+- **Project Root**: `c:\Users\TUF DASH 15\Desktop\phishsentinel`
 - **Language/Stack**: Python 3.14.8, Flask, SQLAlchemy/SQLite, XGBoost, TensorFlow, Playwright
 - **Domain**: Cybersecurity / Machine Learning / Web
 
@@ -37,7 +37,7 @@
 
 ## ✅ Current Checkpoint — 2026-11-19
 
-- Full suite: **58 tests passing**.
+- Full suite: **66 tests passing**.
 - Chrome extension flows manually validated against the running API.
 - Layer 2 unavailable fallback preserves strong Layer 1 verdicts.
 - Dashboard renders one synchronized URL input and Analyze action.

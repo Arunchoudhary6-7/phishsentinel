@@ -81,7 +81,7 @@
 - The environment required installation of the initial pinned Phase 0 dependencies; the complete manifest is now recorded for later phases.
 
 ## Confirmed Decisions
-- Implementation belongs under the active workspace `c:\Users\TUF DASH 15\Desktop\project`.
+- Implementation belongs under the active workspace `c:\Users\TUF DASH 15\Desktop\phishsentinel`.
 - The enhanced design in `objectives.md` and `system_design.md` is authoritative; proposals are approved despite the stale status line in `proposals.md`.
 
 ## Latest Verification — 2026-11-03
@@ -99,8 +99,17 @@
 - Initial live latency baseline: trusted SAFE path ≈ 12 ms; forced visual scans ≈ 1.6–2.3 s.
 - Full suite passes: 58 tests.
 
+## Latest Verification — 2026-12-28
+- Active branch: `development/luna-continuation`.
+- Added an isolated API-level scan-latency benchmark at `benchmarks/scan_latency.py`.
+- Five-sample results: trusted allowlist median 4.46 ms; Layer 1 confidence gate median 1,127.68 ms; forced visual/CNN median 1,951.78 ms; unavailable visual fallback median 1,580.14 ms; cache hits approximately 1.2 ms.
+- Reused one EfficientNet embedder per application, reducing forced visual steady-state latency by approximately 45% and removing repeated TensorFlow retracing warnings.
+- Full suite passes: 66 tests.
+- Shared-browser inspection issues fixed: full scan metadata retained in SQLite/Redis cache, actual scan feature inputs displayed, bot score/pipeline consistency, screenshot failure visibility, accurate worker package wording, and report invalidation when editing a target.
+- Redis scan-cache front and Certspotter fallback processing are now implemented as approved CONSIDER items, with graceful local fallback when Redis is unavailable.
+
 ## Next Action After Confirmation
-Next: run a broader repeatable latency benchmark, then tune verdict thresholds using held-out and future-domain data. Add a true automated end-to-end validation test and complete final documentation. Keep the dashboard as a thin test harness.
+Next: tune verdict thresholds using held-out and future-domain data. Add a true automated end-to-end validation test, expand Layer 2 references, and complete final documentation. Keep the dashboard as a thin test harness.
 
 ## Dataset Instructions
 - PhiUSIIL official page: https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset

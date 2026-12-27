@@ -15,6 +15,24 @@ def domains_from_certstream_event(event):
     return [domain.lower().lstrip("*.") for domain in domains if isinstance(domain, str) and domain.strip()]
 
 
+def domains_from_certspotter_payload(payload):
+    """Extract normalized domains from Certspotter's certificate response."""
+    records = payload if isinstance(payload, list) else (payload or {}).get("certificates", [])
+    domains = []
+    for certificate in records:
+        if not isinstance(certificate, dict):
+            continue
+        names = certificate.get("dns_names") or certificate.get("all_domains") or certificate.get("domains") or []
+        if isinstance(names, str):
+            names = [names]
+        for domain in names:
+            if isinstance(domain, str) and domain.strip():
+                normalized = domain.lower().lstrip("*.")
+                if normalized and normalized not in domains:
+                    domains.append(normalized)
+    return domains
+
+
 def persist_bot_detection(domain, scoring, scan_result=None, certificate_cn=None):
     promoted = bool(scan_result and scan_result.get("verdict") == "PHISHING")
     detection = BotDetection(
@@ -72,6 +90,14 @@ def process_certstream_event(event, *, scan=None, domain_age_days=None, brands=N
     return results
 
 
+def process_certspotter_payload(payload, *, scan=None, domain_age_days=None, brands=None):
+    """Run the same Layer 4 scoring/promotion path for fallback certificates."""
+    return [
+        process_domain(domain, scan=scan, domain_age_days=domain_age_days, brands=brands)
+        for domain in domains_from_certspotter_payload(payload)
+    ]
+
+
 async def consume_certstream(
     ws_url,
     event_handler,
@@ -80,6 +106,8 @@ async def consume_certstream(
     reconnect_delay=2,
     max_reconnects=3,
     max_events=None,
+    fallback_url=None,
+    fallback_handler=None,
 ):
     """Consume CertStream JSON events with bounded reconnects.
 
@@ -109,6 +137,12 @@ async def consume_certstream(
                 reconnects += 1
                 if reconnects <= max_reconnects:
                     await asyncio.sleep(reconnect_delay)
+
+        if fallback_url and fallback_handler and reconnects > max_reconnects:
+            payload = await poll_certspotter(fallback_url, session=session)
+            result = fallback_handler(payload)
+            if asyncio.iscoroutine(result):
+                await result
     finally:
         if owns_session:
             await session.close()

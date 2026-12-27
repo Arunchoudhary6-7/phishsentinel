@@ -3,7 +3,7 @@
 These instructions are for Windows PowerShell from the project root:
 
 ```powershell
-Set-Location "C:\Users\TUF DASH 15\Desktop\project"
+Set-Location "C:\Users\TUF DASH 15\Desktop\phishsentinel"
 ```
 
 ## 1. Create a virtual environment
@@ -20,7 +20,7 @@ python -m pip install --upgrade pip
 Every new terminal session needs the activation command again:
 
 ```powershell
-Set-Location "C:\Users\TUF DASH 15\Desktop\project"
+Set-Location "C:\Users\TUF DASH 15\Desktop\phishsentinel"
 .\.venv\Scripts\Activate.ps1
 ```
 
@@ -87,7 +87,7 @@ Stop the server with `Ctrl+C`.
 ## 5. Test the API from a second PowerShell terminal
 
 ```powershell
-Set-Location "C:\Users\TUF DASH 15\Desktop\project"
+Set-Location "C:\Users\TUF DASH 15\Desktop\phishsentinel"
 .\.venv\Scripts\Activate.ps1
 Invoke-RestMethod http://127.0.0.1:5000/health
 ```
@@ -220,7 +220,7 @@ Use the project `.venv` Python interpreter for all database commands. Stop Flask
 ### List tables, schemas, and row counts
 
 ```powershell
-Set-Location "C:\Users\TUF DASH 15\Desktop\project"
+Set-Location "C:\Users\TUF DASH 15\Desktop\phishsentinel"
 @'
 import sqlite3
 
@@ -286,7 +286,7 @@ connection.close()
 This removes reports, confirmed threats, bot detections, and scan cache. It does not remove model files or datasets.
 
 ```powershell
-Set-Location "C:\Users\TUF DASH 15\Desktop\project"
+Set-Location "C:\Users\TUF DASH 15\Desktop\phishsentinel"
 Copy-Item "instance\phishsentinel.db" "instance\phishsentinel.backup.db" -Force
 @'
 import sqlite3
@@ -306,3 +306,46 @@ Restart Flask after flushing. To restore the backup, stop Flask and run:
 ```powershell
 Copy-Item "instance\phishsentinel.backup.db" "instance\phishsentinel.db" -Force
 ```
+
+## 9. Run the repeatable scan-latency benchmark
+
+The benchmark uses an isolated temporary SQLite database and does not modify
+`instance\phishsentinel.db`. It measures the Flask `/scan` endpoint across
+trusted, Layer 1 confidence-gated, forced-visual, and cache-hit paths.
+
+```powershell
+Set-Location "C:\Users\TUF DASH 15\Desktop\phishsentinel"
+.\.venv\Scripts\python.exe benchmarks\scan_latency.py `
+  --repeats 5 `
+  --cache-repeats 5 `
+  --output benchmarks\results\scan_latency_latest.json
+```
+
+The report includes min/mean/median/p95/max API latency, verdicts, visual
+stages, processing paths, runtime readiness, and cache-hit validation.
+
+## 10. Enable the optional Redis scan-cache front
+
+SQLite remains the durable cache and Redis is an optional acceleration layer.
+The application fails open to SQLite if Redis is not running or becomes
+unavailable.
+
+Start Redis with Docker:
+
+```powershell
+docker run --name phishsentinel-redis --publish 6379:6379 --detach redis:7-alpine
+$env:REDIS_URL = "redis://127.0.0.1:6379/0"
+python -m flask --app run:app run --host 127.0.0.1 --port 5000
+```
+
+Check `/runtime` and confirm `redis_cache_configured` is `true`. Stop and remove
+the container when it is no longer needed:
+
+```powershell
+docker stop phishsentinel-redis
+docker rm phishsentinel-redis
+```
+
+Certspotter fallback processing is available through the opt-in worker/job
+factories and never starts an external polling loop during normal Flask app
+startup.

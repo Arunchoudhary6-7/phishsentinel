@@ -13,6 +13,9 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     RATELIMIT_DEFAULT = "60 per minute"
     RATELIMIT_STORAGE_URI = os.getenv("RATELIMIT_STORAGE_URI", "memory://")
+    REDIS_URL = os.getenv("REDIS_URL")
+    REDIS_CACHE_PREFIX = os.getenv("REDIS_CACHE_PREFIX", "phishsentinel:scan-cache:")
+    REDIS_SOCKET_TIMEOUT = float(os.getenv("REDIS_SOCKET_TIMEOUT", "0.2"))
     CACHE_TTL_SECONDS = 24 * 60 * 60
     L1_HIGH_CONFIDENCE = 0.95
     L1_LOW_CONFIDENCE = 0.05

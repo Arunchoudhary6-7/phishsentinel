@@ -43,6 +43,51 @@ def test_cache_round_trip_and_expiry():
         assert cache.get_cached("https://example.test") is None
 
 
+def test_redis_cache_front_is_optional_and_backed_by_sqlite(monkeypatch):
+    app = create_app(TestConfig)
+
+    class FakeRedis:
+        def __init__(self):
+            self.values = {}
+
+        def get(self, key):
+            return self.values.get(key)
+
+        def setex(self, key, _ttl, value):
+            self.values[key] = value
+
+        def delete(self, key):
+            return 1 if self.values.pop(key, None) is not None else 0
+
+    fake_redis = FakeRedis()
+    monkeypatch.setattr(cache, "_redis_client", lambda: fake_redis)
+
+    with app.app_context():
+        result = {
+            "verdict": "SAFE",
+            "final_score": 4.0,
+            "layer_scores": {"ml_score": 4.0},
+            "recommended_action": "ALLOW",
+            "features": {"url_length": 21},
+            "visual_analysis": {"stage": "cnn", "cnn_score": 3},
+            "shap_values": [{"feature": "url_length", "contribution": 0.1}],
+        }
+        cache.set_cached("https://redis.example", result, ttl=60)
+        assert fake_redis.values
+
+        # Prove a Redis hit can serve the result without the SQLite row.
+        db.session.query(cache.ScanCache).delete()
+        db.session.commit()
+        cached = cache.get_cached("https://redis.example")
+        assert cached["verdict"] == "SAFE"
+        assert cached["layer_scores"] == result["layer_scores"]
+        for field in ("recommended_action", "features", "visual_analysis", "shap_values"):
+            assert cached[field] == result[field]
+
+        assert cache.clear_cached("https://redis.example") is True
+        assert fake_redis.values == {}
+
+
 def test_report_stats_and_history_endpoints():
     app = create_app(TestConfig)
     client = app.test_client()

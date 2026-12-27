@@ -1,8 +1,12 @@
 # 💡 PhishSentinel — Proposed Improvements
 
-> **Document Type**: Agent Proposals (Pending Approval)  
-> **Last Updated**: 2026-09-05  
-> **Status**: 🟡 Awaiting User Review
+> **Document Type**: Agent Proposals (Approved ADOPT/CONSIDER Scope)
+> **Last Updated**: 2026-12-28
+> **Status**: Approved for implementation (ADOPT and CONSIDER items)
+>
+> **Approval update — 2026-12-28**: The user approved every proposal tagged
+> **ADOPT** or **CONSIDER**. Items tagged **OPTIONAL** remain deferred, and
+> **KEEP AS-IS** items require no change.
 
 ---
 

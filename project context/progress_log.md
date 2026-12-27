@@ -367,7 +367,48 @@
 - Final validation: focused frontend tests → 2 passed; full suite → 58 passed.
 
 ### Current Next Actions
-- Run a broader repeatable scan-latency benchmark after the fallback repair.
+- Tune SAFE/SUSPICIOUS/PHISHING thresholds using held-out and future-domain evaluation.
+- Add a true automated end-to-end validation test with configured URLs.
+- Expand Layer 2 references from 9 usable platforms toward the design target of approximately 50.
+- Complete final documentation cleanup; Redis/live worker deployment remains optional.
+
+## 2026-12-28
+
+### Dashboard Inspection Repairs
+- Reproduced and repaired cache-hit loss of recommended action, SHAP explanations, visual metadata, and feature inputs. Versioned full-response envelopes use the existing SQLite text column; legacy entries remain readable and are refreshed by scans without dropping tables.
+- Forced-visual scans no longer reuse confidence-gated cache entries that never ran Layer 2.
+- Dashboard feature panel now displays the actual enriched inputs from `/scan`, including cache hits. Trusted-domain and confirmed-threat shortcuts explicitly state that feature inference was skipped.
+- Removed the fabricated two-day domain age from the bot Score request; both bot controls use the same inputs and render current scoring details.
+- Restored screenshot loading/failure messages after prior successful captures, guarded against stale scan responses, and disabled reporting when the target field changes.
+- Runtime text identifies installed worker packages and unmonitored activity rather than claiming running workers; Redis configuration is shown separately.
+- Restarted the development API using the VS Code local-dashboard task. Browser verification passed for fresh/cached scans, consistent bot scores, capture success followed by failure, and SAFE report gating. No community reports were submitted.
+- Full regression suite: **66 passed**; changed Python and JavaScript files have no editor diagnostics.
+
+### Session Handover and Proposal Approval
+- Recovered the prior VS Code Copilot session `9a5b0c18-58ad-48b7-950b-a38f8427882f` and reviewed its transcript plus all project-context documents.
+- Continued work in the clean Git branch `development/luna-continuation`; `main` remains the preserved baseline.
+- Confirmed the active workspace is `c:\Users\TUF DASH 15\Desktop\phishsentinel` after the folder rename from `project`.
+- The user approved every proposal tagged **ADOPT** or **CONSIDER** in `proposals.md`; **OPTIONAL** items remain deferred.
+
+### ✅ Repeatable Scan-Latency Benchmark and Layer 2 Reuse Optimization
+- Added `benchmarks/scan_latency.py`, an API-level benchmark using isolated temporary SQLite storage.
+- Measured five cold samples and five cache-hit samples for trusted, Layer 1 confidence-gated, forced-visual, and unavailable-visual fallback paths.
+- Native Windows runtime: TensorFlow available, `/physical_device:CPU:0` only, Layer 1 model and Layer 2 references ready.
+- Steady-state results after optimization: trusted allowlist median **4.46 ms**; Layer 1 confidence gate median **1,127.68 ms**; forced visual/CNN median **1,951.78 ms**; unavailable visual fallback median **1,580.14 ms**; cache hits approximately **1.2 ms**.
+- Reused one `EfficientNetEmbedder` per application instead of constructing the model for every scan. Forced visual median improved from approximately **3.55 s** to **1.95 s** (about **45% faster**), and repeated TensorFlow retracing warnings disappeared.
+- Added regression coverage for embedder reuse in `tests/test_layer2_runtime.py`.
+- Full validation: **59 tests passed**.
+- Benchmark report: `benchmarks/results/scan_latency_2026-12-28.json`.
+
+### Approved Redis and Certspotter Fallback Work
+- Added an optional Redis front cache for scan results with short connection timeouts and fail-open behavior; SQLite remains the durable source of truth.
+- Added runtime readiness fields for Redis package availability and Redis cache configuration.
+- Added Certspotter certificate payload normalization, Layer 4 processing, and a processing-job factory for fallback scheduling.
+- Added regression tests for Redis cache hits, Certspotter parsing, fallback promotion, and job wiring.
+- Focused validation: Layer 3, Layer 4, and worker tests passed.
+- Full validation after the approved proposal work: **64 tests passed**.
+
+### Current Next Actions
 - Tune SAFE/SUSPICIOUS/PHISHING thresholds using held-out and future-domain evaluation.
 - Add a true automated end-to-end validation test with configured URLs.
 - Expand Layer 2 references from 9 usable platforms toward the design target of approximately 50.

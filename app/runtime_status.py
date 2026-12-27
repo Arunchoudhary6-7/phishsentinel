@@ -13,6 +13,7 @@ def get_runtime_status(config):
         pass
 
     reference_path = config.get("L2_REFERENCE_PATH")
+    redis_package_available = importlib.util.find_spec("redis") is not None
     return {
         "tensorflow_available": tensorflow_available,
         "tensorflow_devices": devices,
@@ -22,4 +23,6 @@ def get_runtime_status(config):
         "wsl_available": False,
         "celery_available": importlib.util.find_spec("celery") is not None,
         "apscheduler_available": importlib.util.find_spec("apscheduler") is not None,
+        "redis_package_available": redis_package_available,
+        "redis_cache_configured": bool(config.get("REDIS_URL")),
     }

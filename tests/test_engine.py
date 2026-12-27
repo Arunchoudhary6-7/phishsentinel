@@ -95,3 +95,36 @@ def test_scan_endpoint_reports_missing_production_model():
 
     assert response.status_code == 503
     assert response.get_json()["error"] == "MODEL_UNAVAILABLE"
+
+
+def test_legacy_cache_is_rescanned_to_restore_missing_metadata():
+    from app import db
+    from app.layers.layer3_db import cache
+
+    app = create_app(TestConfig)
+    with app.app_context():
+        entry = cache.set_cached("https://legacy.test", {"verdict": "SAFE", "final_score": 1})
+        entry.layer_scores = '{"ml_score":1}'
+        db.session.commit()
+        result = DecisionEngine(FakeClassifier(99), feature_loader=feature_loader).scan("https://legacy.test")
+        assert result["cached"] is False
+        assert result["recommended_action"] == "BLOCK"
+        assert result["features"] == {"url_length": 20}
+
+
+def test_forced_visual_does_not_reuse_confidence_gated_cache():
+    app = create_app(TestConfig)
+    with app.app_context():
+        calls = []
+        engine = DecisionEngine(
+            FakeClassifier(99), feature_loader=feature_loader,
+            visual_analyser=lambda url: calls.append(url) or {"stage": "cnn", "cnn_score": 80},
+        )
+        engine.scan("https://forced-cache.test")
+        fresh = engine.scan("https://forced-cache.test", force_visual=True)
+        hit = engine.scan("https://forced-cache.test", force_visual=True)
+        assert len(calls) == 1
+        assert fresh["cached"] is False
+        assert hit["cached"] is True
+        assert hit["visual_analysis"] == fresh["visual_analysis"]
+        assert hit["features"] == fresh["features"]

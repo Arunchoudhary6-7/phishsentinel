@@ -82,8 +82,12 @@ def load_references(reference_path):
 
 def build_visual_analyser(reference_path):
     references = load_references(reference_path)
+    # Keep one embedder/model per application instead of constructing and
+    # loading EfficientNetB0 for every scan. This removes repeated TensorFlow
+    # tracing/model initialization from the request path.
+    embedder = EfficientNetEmbedder()
 
     def analyse_url(url):
-        return analyse_sync(url, references)
+        return analyse_sync(url, references, embedder=embedder)
 
     return analyse_url

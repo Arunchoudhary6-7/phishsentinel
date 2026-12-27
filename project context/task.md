@@ -62,6 +62,7 @@
 - [x] `layer3_db/models.py` — SQLAlchemy ORM (3 tables)
 - [x] `layer3_db/repository.py` — lookup, report, hard_override_check, db_score
 - [x] `layer3_db/cache.py` — 24h TTL scan cache
+- [x] Optional Redis scan-cache front with SQLite durable fallback
 - [x] Wire `/report` endpoint
 - [x] Wire `/stats` endpoint
 - [x] Wire `/history` endpoint
@@ -87,6 +88,7 @@
 - [x] `layer4_bot/brand_detector.py` — Levenshtein + keyword check
 - [x] `layer4_bot/indicator_scorer.py` — 7-signal multi-score
 - [x] `layer4_bot/certstream_listener.py` — event parsing, Certspotter polling, promotion boundary
+- [x] Certspotter payload normalization and Layer 4 fallback processing job
 - [x] `layer4_bot/certstream_listener.py` — bounded reconnecting WebSocket consumer
 - [x] `celery_worker.py` — opt-in Celery app + task definition
 - [x] APScheduler 60-min resweep job factory
@@ -147,14 +149,16 @@
 - [x] Rate limiting validation
 - [x] Deterministic API scan integration coverage for fusion and cache behavior
 - [ ] End-to-end test with validation URL set
-- [x] Initial performance benchmark (representative live scan latency)
+- [x] Repeatable scan-latency benchmark (5 cold + 5 cache samples per case)
+- [x] Reuse Layer 2 EfficientNet embedder across scans
 - [ ] Final documentation pass
 
 ## Current Environment Checkpoint — 2026-11-19
 - [x] Python 3.14.8 `.venv` recreated and dependencies installed
 - [x] TensorFlow 2.22.0-rc0 imports successfully; native Windows CPU-only status confirmed
 - [x] Playwright browser runtime installed
-- [x] Full suite passing: 58 tests
+- [x] Full suite passing: 66 tests
+- [x] Shared-browser regression verification: cached metadata, actual feature inputs, bot consistency, screenshot failure messaging, and truthful runtime labels
 - [x] Chrome extension SAFE/SUSPICIOUS/PHISHING/API-unavailable flows manually validated
 - [x] Layer 2 unavailable-score fallback repaired and regression-tested
 - [x] Dashboard duplicate input markup repaired and browser-verified
