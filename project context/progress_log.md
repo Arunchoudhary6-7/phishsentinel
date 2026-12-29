@@ -419,6 +419,16 @@
 - Full suite **76 passed**; editor diagnostics clean. Added domain leakage, invalid-input, threshold boundary, legacy-policy/cache and configured-gate regressions.
 - Full-pipeline and future-domain validation remain open: the local historical CSVs lack independently verified aligned screenshots/context snapshots and capture timestamps. See the study README for the evidence contract; do not substitute fabricated visual scores or call this a full-fusion evaluation.
 
+### External archived screenshot/context pilot
+- Found LNU-Phish public full-snippet source at https://lnu-phish.github.io/ and acquired its bounded ~53 MB archive. SHA-256 exactly matches the publisher value; no live archived phishing targets were visited.
+- Built `training/snapshot_corpus.py`: checksum-pinned import, publisher label mapping, immutable manifest, original capture timestamps, source/asset/HTML hashes, training/reference domain exclusions, duplicate image removal and stable domain partitions.
+- The archive contains 99 records rather than the documented 100. Retained 82 (49 benign, 33 phishing) after excluding 16 known domains and 1 duplicate screenshot.
+- A first raw-HTML import hit a Windows read error; the valid corpus-v2 keeps HTML in the source ZIP and parses it without execution. No security settings were changed. Optional `pyzipper==0.3.6` archive reader installed only in the project venv and recorded in `training/requirements-snapshots.txt`.
+- Replayed both gated and forced-visual modes through the production decision engine with in-memory SQLite and a shared byte-based visual analysis function. Stored pilot metrics/paths and plot under `benchmarks/results/phase7/`.
+- Source limitation: all 49 retained benign URLs lack schemes. Explicit HTTP assumptions are recorded, source label verification times are not fabricated, and complete-case accuracy is withheld for the single-class known-scheme subset.
+- Diagnostic finding: forced visual yields SUSPICIOUS on all 82 pages, while gated behavior flags all benign pages under the scheme assumption. This is a model-input/fusion investigation, not a threshold-tuning success. Defaults and production artifacts remain unchanged.
+- Full suite **83 passed**. Pilot README documents reproducibility, caveats and the next priority: scheme/input sensitivity and fusion score dilution with verified evidence, followed by a larger fresh holdout cohort.
+
 ### Current Next Actions
 - Build an independently labeled screenshot/context cohort, then tune full-fusion thresholds on validation and assess an untouched (ideally temporal) test cohort. Do not retune on the inspected Phase 7 test set.
 - Add a true automated end-to-end validation test with configured URLs.

@@ -370,3 +370,28 @@ at 30/70. Full-fusion and temporal validation need independently labeled aligned
 screenshot/context captures. The Layer 1 result must not be used as a shortcut
 to claim full-pipeline validation. Do not change seeds or tune on the inspected
 test set; use new held-out evidence for subsequent model selection.
+
+## 12. Import and replay archived screenshot/context evidence
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r training\requirements-snapshots.txt
+.\.venv\Scripts\python.exe -m training.snapshot_corpus prepare
+.\.venv\Scripts\python.exe -m training.snapshot_corpus replay
+```
+
+The first command installs the optional archive reader in the existing venv.
+`prepare` downloads the pinned LNU-Phish full-snippet ZIP only when absent,
+verifies the publisher SHA-256 and builds a provenance-recorded local corpus.
+It excludes existing training/reference domains and duplicate screenshots.
+If `corpus-v2` already exists, run `replay` alone; imports refuse to overwrite
+an existing corpus. A different `--corpus` path creates a new immutable import.
+
+`replay` uses saved screenshot bytes and parsed HTML with an isolated in-memory
+database; it does not navigate the archived URLs or submit community reports.
+Corpus assets stay under ignored `training/datasets/lnu_phish/`; reports and plots
+are written under `benchmarks/results/phase7/`.
+
+The current pilot is diagnostic only: URL schemes are missing for its benign
+records, and forced visual results all fall in SUSPICIOUS. See the
+[pilot interpretation](benchmarks/results/phase7/SNAPSHOT_PILOT.md). It does not
+replace the need for verified inputs and a fresh independent final test cohort.

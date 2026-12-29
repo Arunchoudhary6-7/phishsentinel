@@ -119,6 +119,9 @@
 - [x] Plot held-out Layer 1 score distributions and record provisional validation-only threshold selection
 - [x] Wire verdict/confidence thresholds to configuration and invalidate cache on decision-policy changes
 - [x] Document failed candidate acceptance test and retain provisional production 30/70 defaults
+- [x] Acquire checksum-verified external archived screenshot/context pilot and prepare provenance/partition manifest
+- [x] Replay 82 external pilot pages through gated and forced-visual engine paths in isolated storage (diagnostic only)
+- [ ] Diagnose scheme/input sensitivity and forced-visual score dilution with verified evidence before tuning
 - [ ] Run full pipeline on held-out test set
 - [ ] Plot full-pipeline score distributions (requires independently labeled aligned screenshot/context evidence)
 - [ ] Identify final fusion verdict thresholds on validation and assess untouched test data
@@ -162,7 +165,7 @@
 - [x] Python 3.14.8 `.venv` recreated and dependencies installed
 - [x] TensorFlow 2.22.0-rc0 imports successfully; native Windows CPU-only status confirmed
 - [x] Playwright browser runtime installed
-- [x] Full suite passing: 76 tests
+- [x] Full suite passing: 83 tests
 - [x] Shared-browser regression verification: cached metadata, actual feature inputs, bot consistency, screenshot failure messaging, and truthful runtime labels
 - [x] Chrome extension SAFE/SUSPICIOUS/PHISHING/API-unavailable flows manually validated
 - [x] Layer 2 unavailable-score fallback repaired and regression-tested

@@ -37,12 +37,13 @@
 
 ## ✅ Current Checkpoint — 2026-12-30
 
-- Full suite: **76 tests passing**.
+- Full suite: **83 tests passing**.
 - Chrome extension flows manually validated against the running API.
 - Layer 2 unavailable fallback preserves strong Layer 1 verdicts.
 - Dashboard renders one synchronized URL input and Analyze action.
 - Phase 7 candidate Layer 1 study and plot complete; full-fusion evaluation needs labeled screenshot/context evidence. Candidate 4/39 failed test acceptance; provisional production 30/70 unchanged. See [study](../benchmarks/results/phase7/README.md).
-- Remaining focus: full-fusion/temporal validation, true end-to-end automation, reference expansion, and final documentation.
+- External archived pilot prepared and replayed: 82 retained pages; source scheme ambiguity prevents accuracy claims and forced-visual scores all fall in SUSPICIOUS. See [pilot report](../benchmarks/results/phase7/SNAPSHOT_PILOT.md).
+- Remaining focus: verified model-input/fusion behavior, full-fusion/temporal validation, true end-to-end automation, reference expansion, and final documentation.
 
 ---
 

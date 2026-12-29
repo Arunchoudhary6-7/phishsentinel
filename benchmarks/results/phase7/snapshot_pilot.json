@@ -1,0 +1,3769 @@
+{
+  "purpose": "Offline snapshot pilot, not final acceptance or threshold tuning",
+  "source": "https://lnu-phish.github.io/",
+  "provenance": {
+    "purpose": "Historical external pilot; NOT a fresh future-domain or final acceptance test",
+    "source": "https://lnu-phish.github.io/",
+    "archive_sha256": "9228db6d8ce2ffb9870ba3425003c8d79392b1ee416295bea1122709311986b0",
+    "archive_path": "C:\\Users\\TUF DASH 15\\Desktop\\phishsentinel\\training\\datasets\\lnu_phish\\LNU-Phish_snippet.zip",
+    "training_raw_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "reference_list_sha256": "bd738370b39aa7509d5a1dade3244e6fe6316cab260ffd75ec4542b59b9b320e",
+    "manifest_sha256": "d76fb331b4ee8e3bcf68a4f432703d2f403db0fd3e1ec8b62e4a349e53240bfe",
+    "source_records": 99,
+    "source_labels": {
+      "0": 59,
+      "1": 40
+    },
+    "retained": 82,
+    "retained_labels": {
+      "0": 49,
+      "1": 33
+    },
+    "partition_labels": {
+      "validation": {
+        "0": 24,
+        "1": 14
+      },
+      "pilot_test": {
+        "0": 25,
+        "1": 19
+      }
+    },
+    "scheme_assumed_count": 49,
+    "exclusion_counts": {
+      "known_training_or_reference_domain": 16,
+      "duplicate_screenshot": 1
+    },
+    "exclusions": [
+      {
+        "sample_id": "fde97a45ab6a91252a5a0a6a",
+        "label": 0,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "cfbaa8257b7615d4bb12fad5",
+        "label": 0,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "498e3432d8dbcf6f97972eb4",
+        "label": 0,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "b71dbf9754c36fed7e08ac6a",
+        "label": 0,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "59167c858627597b0b1f1fbc",
+        "label": 0,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "1062c8c2398ee5db50cf7221",
+        "label": 0,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "64b292bd085d2c1edc084d69",
+        "label": 0,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "a28616b0e41b2ab59ec1e2d1",
+        "label": 0,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "ad3247d9f33d09d5c99362dc",
+        "label": 0,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "0e00aa85281c2f0f332b70a2",
+        "label": 0,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "c9e0e138511de2038efc24cf",
+        "label": 1,
+        "reason": "duplicate_screenshot"
+      },
+      {
+        "sample_id": "e0e7ffb8d9ec10b02d39c6d0",
+        "label": 1,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "3c2585002a34a650235fee94",
+        "label": 1,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "a62b4ae0f9e414a638226bfd",
+        "label": 1,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "23bdc54cdeaab5fd594a4f8b",
+        "label": 1,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "bb0de14306afdbf85b8ff721",
+        "label": 1,
+        "reason": "known_training_or_reference_domain"
+      },
+      {
+        "sample_id": "3c006a6330f3627deb228a53",
+        "label": 1,
+        "reason": "known_training_or_reference_domain"
+      }
+    ],
+    "limitations": [
+      "Historical 2019 capture, not temporal holdout",
+      "Labels are publisher annotations, not independently re-verified",
+      "Missing URL schemes are explicitly assumed HTTP",
+      "Tranco is missing; Alexa rank is NOT mapped to Tranco",
+      "Small sample; pilot_test is inspected diagnostics and must not be recycled as final holdout"
+    ]
+  },
+  "model_sha256": "9770536e8f2f959c31d8777ac5ab583151f0c64d9d92c3926ac79f503de86030",
+  "reference_sha256": "9f44446f5c5fc90f9c5167e40a11204214c566d2238aca40c6dfb683c074c791",
+  "thresholds_unchanged": [
+    30,
+    70
+  ],
+  "decision_policy": {
+    "SAFE_THRESHOLD": 30.0,
+    "PHISHING_THRESHOLD": 70.0,
+    "L1_LOW_CONFIDENCE": 0.05,
+    "L1_HIGH_CONFIDENCE": 0.95
+  },
+  "production_rollout_approved": false,
+  "summaries": {
+    "gated/validation": {
+      "diagnostic_metrics_with_scheme_assumptions": {
+        "samples": 38,
+        "thresholds": {
+          "safe_max": 30,
+          "phishing_min": 70
+        },
+        "confusion_rows_legitimate_phishing_columns_safe_suspicious_phishing": [
+          [
+            0,
+            0,
+            24
+          ],
+          [
+            0,
+            1,
+            13
+          ]
+        ],
+        "false_positive_rate": 1.0,
+        "false_safe_rate": 0.0,
+        "phishing_block_recall": 0.9285714285714286,
+        "phishing_block_precision": 0.35135135135135137,
+        "suspicious_rate": 0.02631578947368421,
+        "decisive_coverage": 0.9736842105263158
+      },
+      "samples": 38,
+      "scheme_assumed_samples": 24,
+      "known_scheme_only": {
+        "samples": 14,
+        "labels": {
+          "1": 14
+        },
+        "metrics": null,
+        "note": "Both classes with recorded URL schemes are required for accuracy claims"
+      },
+      "processing_paths": {
+        "cache_miss > db_miss > L1_xgboost > L1_confidence_gate": 37,
+        "cache_miss > db_miss > L1_xgboost > L2_visual": 1
+      },
+      "visual_stages": {
+        "confidence_gate": 37,
+        "cnn": 1
+      }
+    },
+    "gated/pilot_test": {
+      "diagnostic_metrics_with_scheme_assumptions": {
+        "samples": 44,
+        "thresholds": {
+          "safe_max": 30,
+          "phishing_min": 70
+        },
+        "confusion_rows_legitimate_phishing_columns_safe_suspicious_phishing": [
+          [
+            0,
+            0,
+            25
+          ],
+          [
+            0,
+            2,
+            17
+          ]
+        ],
+        "false_positive_rate": 1.0,
+        "false_safe_rate": 0.0,
+        "phishing_block_recall": 0.8947368421052632,
+        "phishing_block_precision": 0.40476190476190477,
+        "suspicious_rate": 0.045454545454545456,
+        "decisive_coverage": 0.9545454545454546
+      },
+      "samples": 44,
+      "scheme_assumed_samples": 25,
+      "known_scheme_only": {
+        "samples": 19,
+        "labels": {
+          "1": 19
+        },
+        "metrics": null,
+        "note": "Both classes with recorded URL schemes are required for accuracy claims"
+      },
+      "processing_paths": {
+        "cache_miss > db_miss > L1_xgboost > L1_confidence_gate": 42,
+        "cache_miss > db_miss > L1_xgboost > L2_visual": 2
+      },
+      "visual_stages": {
+        "confidence_gate": 42,
+        "cnn": 2
+      }
+    },
+    "forced_visual/validation": {
+      "diagnostic_metrics_with_scheme_assumptions": {
+        "samples": 38,
+        "thresholds": {
+          "safe_max": 30,
+          "phishing_min": 70
+        },
+        "confusion_rows_legitimate_phishing_columns_safe_suspicious_phishing": [
+          [
+            0,
+            24,
+            0
+          ],
+          [
+            0,
+            14,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_safe_rate": 0.0,
+        "phishing_block_recall": 0.0,
+        "phishing_block_precision": 0.0,
+        "suspicious_rate": 1.0,
+        "decisive_coverage": 0.0
+      },
+      "samples": 38,
+      "scheme_assumed_samples": 24,
+      "known_scheme_only": {
+        "samples": 14,
+        "labels": {
+          "1": 14
+        },
+        "metrics": null,
+        "note": "Both classes with recorded URL schemes are required for accuracy claims"
+      },
+      "processing_paths": {
+        "cache_miss > db_miss > L1_xgboost > L2_visual_forced": 38
+      },
+      "visual_stages": {
+        "cnn": 38
+      }
+    },
+    "forced_visual/pilot_test": {
+      "diagnostic_metrics_with_scheme_assumptions": {
+        "samples": 44,
+        "thresholds": {
+          "safe_max": 30,
+          "phishing_min": 70
+        },
+        "confusion_rows_legitimate_phishing_columns_safe_suspicious_phishing": [
+          [
+            0,
+            25,
+            0
+          ],
+          [
+            0,
+            19,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_safe_rate": 0.0,
+        "phishing_block_recall": 0.0,
+        "phishing_block_precision": 0.0,
+        "suspicious_rate": 1.0,
+        "decisive_coverage": 0.0
+      },
+      "samples": 44,
+      "scheme_assumed_samples": 25,
+      "known_scheme_only": {
+        "samples": 19,
+        "labels": {
+          "1": 19
+        },
+        "metrics": null,
+        "note": "Both classes with recorded URL schemes are required for accuracy claims"
+      },
+      "processing_paths": {
+        "cache_miss > db_miss > L1_xgboost > L2_visual_forced": 44
+      },
+      "visual_stages": {
+        "cnn": 44
+      }
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "4c4842c580a33cd64d627d82",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "4c4842c580a33cd64d627d82",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.8493,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.4978,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "7d22449405e21988fdbf9b10",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "7d22449405e21988fdbf9b10",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.8743,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 12.9143,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "6eaaee03b746961050f1a659",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "6eaaee03b746961050f1a659",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 54.0695,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 13.565,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "a916849a0af3ae44694dc090",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "a916849a0af3ae44694dc090",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.3324,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 11.1081,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "aa957b9bed6fe7a46081abd8",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "aa957b9bed6fe7a46081abd8",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 56.0368,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 20.1228,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "7b205533804e9dad4c665e22",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "7b205533804e9dad4c665e22",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 54.1686,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 13.8952,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "230253be2a3f109a3364cd0b",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "230253be2a3f109a3364cd0b",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.0005,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 10.0018,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "7605f01b0a14a7b8e60d80fd",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "7605f01b0a14a7b8e60d80fd",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.2314,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 10.7714,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "52e83223877849a1351a0c34",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "52e83223877849a1351a0c34",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.3472,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 7.8239,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "aa28d67c125dd507e0b78200",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "aa28d67c125dd507e0b78200",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.0736,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 10.2454,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "9581cb0717ff352d9fe4c3c2",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "9581cb0717ff352d9fe4c3c2",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.6511,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 8.837,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "f6c847a3446f29563467bf8b",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "f6c847a3446f29563467bf8b",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.4911,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 8.3036,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "6987a2fa320850eb13cb5478",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "6987a2fa320850eb13cb5478",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 54.5685,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 15.2284,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "be922cfd91b612479c610444",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "be922cfd91b612479c610444",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.2506,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 10.8354,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "ce67e51f6d3c5d16e31aad68",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "ce67e51f6d3c5d16e31aad68",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.7819,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 12.6064,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "819a31e470a6114c2b49ca6b",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "819a31e470a6114c2b49ca6b",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 54.1241,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 13.747,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "a05c3168c27bbaca1b8b0fd3",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "a05c3168c27bbaca1b8b0fd3",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 55.094,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 16.98,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "8ffb2b68bc8c021c7d88b650",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "8ffb2b68bc8c021c7d88b650",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.1483,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 7.1611,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "209a0898531be20f3d417b39",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "209a0898531be20f3d417b39",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.8179,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 12.7265,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "73059556b0a77671224589a7",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "73059556b0a77671224589a7",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 54.2779,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 14.2597,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "08134c9cd3138b851ded5ae8",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "08134c9cd3138b851ded5ae8",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 54.2342,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 14.1141,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "12dc58187fa8cdae51ecbf08",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "12dc58187fa8cdae51ecbf08",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 51.8783,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 6.2609,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "f53bf24262f7dadd8f2df039",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "f53bf24262f7dadd8f2df039",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.8731,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.577,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "5190c3d9201548dc412dc2ae",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "5190c3d9201548dc412dc2ae",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.9267,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 13.089,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "0fd7670bdc5973c562ede795",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "0fd7670bdc5973c562ede795",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.7399,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.133,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "89dfc1ee45f0c1412e3d01ea",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "89dfc1ee45f0c1412e3d01ea",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.51,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 8.3666,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "e8d066b1593e0f257091e898",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "e8d066b1593e0f257091e898",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.6446,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 12.1488,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "f98abb109977d65d70ae29ad",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "f98abb109977d65d70ae29ad",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 54.3157,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 14.3858,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "7cdb1acec3468fab2158047e",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "7cdb1acec3468fab2158047e",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.9388,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.796,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "b77b3e1e1511f5942b6bee87",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "b77b3e1e1511f5942b6bee87",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.2134,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 7.378,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "bdc83e003e4361391770e221",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "bdc83e003e4361391770e221",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.8646,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.5486,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "4a2951386a78f34018a7b7db",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "4a2951386a78f34018a7b7db",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 54.0273,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 13.4243,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "3d895e7f35e19ef6689cc44e",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "3d895e7f35e19ef6689cc44e",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.3951,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 11.317,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "665c82f517f9f2addcb9e126",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "665c82f517f9f2addcb9e126",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.6543,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 12.1811,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "ae0e018009541169d61affb2",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "ae0e018009541169d61affb2",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 56.2914,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 20.9712,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "9e8c26bd84a1e1ab0daabea2",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "9e8c26bd84a1e1ab0daabea2",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.1183,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 10.3942,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "37cd7f65013cea62ef780695",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "37cd7f65013cea62ef780695",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.3164,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 11.0546,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "a012fe0e97623e5f7e87733a",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "a012fe0e97623e5f7e87733a",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.9968,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.9893,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "a8b9de66e2c8028335bc70fb",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "a8b9de66e2c8028335bc70fb",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.7415,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.1383,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "94bbf335b7b133c8721e84f0",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "94bbf335b7b133c8721e84f0",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.7116,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.0386,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "5b7cb35341acb8897fe2a95a",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "5b7cb35341acb8897fe2a95a",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.4278,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 11.426,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "1f4d77d8a981d645a4eabc25",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "1f4d77d8a981d645a4eabc25",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.8541,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.5138,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "a461bd11da79cf5387242cc0",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "a461bd11da79cf5387242cc0",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.0625,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 10.2084,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "b6b0386d24591bb15badeba8",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "b6b0386d24591bb15badeba8",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.5993,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 11.9978,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "d3b81fce65c019b78a1c2aaa",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "d3b81fce65c019b78a1c2aaa",
+      "label": 0,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 51.7261,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 5.7536,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "eda28caefc1b74006f5b91c0",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "eda28caefc1b74006f5b91c0",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 55.9228,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 19.7427,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "077efae542f958e749644e39",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "077efae542f958e749644e39",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 54.1177,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 13.7257,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "b366e57fce31af2627013479",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "b366e57fce31af2627013479",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.5094,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 11.6979,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "40e75c3b080b5654684e8341",
+      "label": 0,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": true,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "40e75c3b080b5654684e8341",
+      "label": 0,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": true,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.0695,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 10.2315,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "3dc41f667cbd2aa4e87a37bd",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 41.0029,
+      "layer_scores": {
+        "ml_score": 76.822,
+        "cnn_score": 8.6396,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "3dc41f667cbd2aa4e87a37bd",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 41.0029,
+      "layer_scores": {
+        "ml_score": 76.822,
+        "cnn_score": 8.6396,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "13275f553c4e57c12adbe67f",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "13275f553c4e57c12adbe67f",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.0303,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 10.101,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "158c0a1ee77f898c4db1e8d9",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "158c0a1ee77f898c4db1e8d9",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.508,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 8.3601,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "1defdd2752816e0dc5e745a5",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "1defdd2752816e0dc5e745a5",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.508,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 11.6934,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "d7bda46dded955b7dc7e975a",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "d7bda46dded955b7dc7e975a",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.7598,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.1994,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "46615f7bfb8f7e9c15e08221",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "46615f7bfb8f7e9c15e08221",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.2071,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 10.6903,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "9cb2c657c350e5c1d02a5285",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "9cb2c657c350e5c1d02a5285",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.9104,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.7013,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "c13f1d167740aeb0d572100f",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "c13f1d167740aeb0d572100f",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.4935,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 8.3115,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "1f6ce2b8bf2a79824d51f25f",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "1f6ce2b8bf2a79824d51f25f",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.67,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 8.8999,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "65f9829c6c8d51510acf6b3e",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 95.665,
+      "layer_scores": {
+        "ml_score": 95.665,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "65f9829c6c8d51510acf6b3e",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 51.7253,
+      "layer_scores": {
+        "ml_score": 95.665,
+        "cnn_score": 12.9761,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "09032bbf4d76a396bb56a749",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "09032bbf4d76a396bb56a749",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.8282,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.4272,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "d2989b6b5649bf1ea9076059",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "d2989b6b5649bf1ea9076059",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.4408,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 8.1361,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "0be35eb18ecce579daf7988e",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "0be35eb18ecce579daf7988e",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 55.9373,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 19.7909,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "ad27365a8e9ea65d122d2ffd",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "ad27365a8e9ea65d122d2ffd",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.5247,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 11.7491,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "13e076771ed3b8f0d0641de6",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "13e076771ed3b8f0d0641de6",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.2753,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 10.9176,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "e61a0613bddc75fc359dba20",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "e61a0613bddc75fc359dba20",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.4083,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 11.3611,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "a9aa3c6174d788bb719ef23a",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "a9aa3c6174d788bb719ef23a",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 54.1872,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 13.9574,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "53cecc9827453c78f92f78f1",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "53cecc9827453c78f92f78f1",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 51.8373,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 6.1243,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "5bab19f5ecbcc4c5ddf28fb3",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "5bab19f5ecbcc4c5ddf28fb3",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 55.0706,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 16.9021,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "ca9442053e9122857bfe6538",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "ca9442053e9122857bfe6538",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 51.637,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 5.4568,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "3ce9adf595a0d521743d3791",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "3ce9adf595a0d521743d3791",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 54.0304,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 13.4348,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "9bbfd5a132dcf551148ef147",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "9bbfd5a132dcf551148ef147",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.7709,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 9.2362,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "368056accdd5bc26ecdff7ac",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "368056accdd5bc26ecdff7ac",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 55.2233,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 17.4111,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "af3c5fac2bf8c8e687aaecfe",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 46.3215,
+      "layer_scores": {
+        "ml_score": 87.1414,
+        "cnn_score": 9.1692,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "af3c5fac2bf8c8e687aaecfe",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 46.3215,
+      "layer_scores": {
+        "ml_score": 87.1414,
+        "cnn_score": 9.1692,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "ca5cf3956e6a46c5772308fe",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 99.9576,
+      "layer_scores": {
+        "ml_score": 99.9576,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "ca5cf3956e6a46c5772308fe",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.3134,
+      "layer_scores": {
+        "ml_score": 99.9576,
+        "cnn_score": 7.7821,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "bd558270b40f37f207133592",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "bd558270b40f37f207133592",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 51.9644,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 6.5481,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "2578327532e6704a0d0dccbe",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "2578327532e6704a0d0dccbe",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 52.3516,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 7.8387,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "ba9ab1f1911c26ea2ae18f04",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 45.8416,
+      "layer_scores": {
+        "ml_score": 86.9059,
+        "cnn_score": 7.9623,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "ba9ab1f1911c26ea2ae18f04",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 45.8416,
+      "layer_scores": {
+        "ml_score": 86.9059,
+        "cnn_score": 7.9623,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "bae8a334d11017400f0ccd09",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 99.6895,
+      "layer_scores": {
+        "ml_score": 99.6895,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "bae8a334d11017400f0ccd09",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 51.8967,
+      "layer_scores": {
+        "ml_score": 99.6895,
+        "cnn_score": 6.84,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "5a17c7da05cd5ffeeefe78ba",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "5a17c7da05cd5ffeeefe78ba",
+      "label": 1,
+      "partition": "pilot_test",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.7986,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 12.6619,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "4a43dbd6fdc0fa232bc125f9",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "4a43dbd6fdc0fa232bc125f9",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.8317,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 12.7725,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "bd080923c948791c3ded2f8e",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 100.0,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "bd080923c948791c3ded2f8e",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.9774,
+      "layer_scores": {
+        "ml_score": 100.0,
+        "cnn_score": 13.258,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    },
+    {
+      "sample_id": "810b3dc0abc0aca560a1857c",
+      "label": 1,
+      "partition": "validation",
+      "mode": "gated",
+      "scheme_assumed_http": false,
+      "verdict": "PHISHING",
+      "final_score": 98.2619,
+      "layer_scores": {
+        "ml_score": 98.2619,
+        "cnn_score": 0.0,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L1_confidence_gate"
+      ],
+      "visual_stage": "confidence_gate"
+    },
+    {
+      "sample_id": "810b3dc0abc0aca560a1857c",
+      "label": 1,
+      "partition": "validation",
+      "mode": "forced_visual",
+      "scheme_assumed_http": false,
+      "verdict": "SUSPICIOUS",
+      "final_score": 53.261,
+      "layer_scores": {
+        "ml_score": 98.2619,
+        "cnn_score": 13.7667,
+        "db_score": 0.0
+      },
+      "processing_path": [
+        "cache_miss",
+        "db_miss",
+        "L1_xgboost",
+        "L2_visual_forced"
+      ],
+      "visual_stage": "cnn"
+    }
+  ]
+}

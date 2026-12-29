@@ -109,7 +109,7 @@
 - Redis scan-cache front and Certspotter fallback processing are now implemented as approved CONSIDER items, with graceful local fallback when Redis is unavailable.
 
 ## Next Action After Confirmation
-Next: build a provenance-recorded labeled screenshot/context cohort for full-fusion validation. Phase 7's offline candidate Layer 1 study is complete but cannot certify visual fusion or temporal generalization. Add end-to-end validation, expand Layer 2 references, and complete documentation. Keep the dashboard as a thin test harness.
+Next: diagnose scheme/input sensitivity and forced-visual score dilution before final threshold tuning. An external 82-page archived pilot now exists, but benign URL schemes are unknown and all forced-visual results are SUSPICIOUS, so it cannot certify detection accuracy. A larger independently labeled, scheme-known cohort and a fresh untouched test set are still needed. Add end-to-end validation, expand Layer 2 references, and complete documentation. Keep the dashboard as a thin test harness.
 
 ## Phase 7 checkpoint — 2026-12-30
 - Separate offline study: `python -m training.phase7`; report and interpretation in `benchmarks/results/phase7/`.
@@ -119,6 +119,15 @@ Next: build a provenance-recorded labeled screenshot/context cohort for full-fus
 - Production remains 30/70 with 5/95 confidence gates. Engine now reads configuration and includes decision policy in cache validity; legacy policy-less cache entries refresh automatically.
 - No production model/reference/DB replacement and no target website fetches. Future-domain and full-pipeline claims require independently labeled, aligned capture evidence not present in the local CSVs.
 - Full suite: **76 passed**.
+
+## Archived evidence pilot — 2026-12-30
+- Acquired LNU-Phish public full-snippet ZIP and verified publisher SHA-256 `9228db6d8ce2ffb9870ba3425003c8d79392b1ee416295bea1122709311986b0`.
+- Actual archive: 99 records, 59 benign / 40 phishing. Excluded 16 known-training/reference-domain pages and 1 duplicate image, retaining 82 (49/33). Stable validation/pilot_test splits contain 38/44 pages.
+- `python -m training.snapshot_corpus prepare` imports to ignored `training/datasets/lnu_phish/corpus-v2`; `replay` uses archived images and parsed HTML via the production decision engine with isolated SQLite and no live target visits.
+- Added `analyse_screenshot` as a shared production visual path for byte-based evidence replay; existing live capture behavior is preserved.
+- All 49 retained benign URLs omit schemes. HTTP assumptions are flagged and complete-case accuracy is withheld because the scheme-known subset has no benign records. Historical 2019 publisher labels are not current or newly independently verified labels.
+- Diagnostic observations: gated mode flagged all benign records under that assumption; forced-visual mode produced SUSPICIOUS for all 82 pages. No cutoff changes or production rollout.
+- See `benchmarks/results/phase7/SNAPSHOT_PILOT.md`, `snapshot_pilot.json` and `snapshot_pilot.png`. Full suite **83 passed**.
 
 ## Dataset Instructions
 - PhiUSIIL official page: https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset

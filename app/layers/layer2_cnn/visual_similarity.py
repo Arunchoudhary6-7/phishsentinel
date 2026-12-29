@@ -58,6 +58,11 @@ def embedding_match(embedding, references):
 
 async def analyse(url, references, *, phash_threshold=10, embedder=None):
     screenshot = await capture_screenshot(url)
+    return analyse_screenshot(screenshot, references, phash_threshold=phash_threshold, embedder=embedder)
+
+
+def analyse_screenshot(screenshot, references, *, phash_threshold=10, embedder=None):
+    """Apply the production visual path to captured bytes, without navigation."""
     if screenshot is None:
         return {"cnn_score": 0.0, "matched_platform": None, "stage": "unavailable"}
     result = match_phash(screenshot, references, threshold=phash_threshold)

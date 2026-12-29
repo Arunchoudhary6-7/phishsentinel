@@ -1,0 +1,2 @@
+# Optional archive-reader dependency for the publisher's password-protected ZIP.
+pyzipper==0.3.6
