@@ -1,4 +1,9 @@
 from time import perf_counter
+from math import isfinite
+
+from flask import current_app, has_app_context
+
+from app.config import Config
 
 from app.layers.layer1_xgboost.async_fetcher import extract_features_with_context
 from app.layers.layer1_xgboost.explainer import URLExplainer
@@ -13,15 +18,31 @@ class DecisionEngine:
         self.feature_loader = feature_loader or extract_features_with_context
 
     @staticmethod
+    def decision_policy():
+        config = current_app.config if has_app_context() else {}
+        policy = {name: float(config.get(name, getattr(Config, name))) for name in (
+            "SAFE_THRESHOLD", "PHISHING_THRESHOLD", "L1_LOW_CONFIDENCE", "L1_HIGH_CONFIDENCE",
+        )}
+        if not all(isfinite(value) for value in policy.values()):
+            raise ValueError("Decision thresholds must be finite")
+        if not 0 <= policy["SAFE_THRESHOLD"] < policy["PHISHING_THRESHOLD"] <= 100:
+            raise ValueError("Require 0 <= SAFE_THRESHOLD < PHISHING_THRESHOLD <= 100")
+        if not 0 <= policy["L1_LOW_CONFIDENCE"] < policy["L1_HIGH_CONFIDENCE"] <= 1:
+            raise ValueError("Require 0 <= L1_LOW_CONFIDENCE < L1_HIGH_CONFIDENCE <= 1")
+        return policy
+
+    @staticmethod
     def verdict_for(score):
-        if score <= 30:
+        policy = DecisionEngine.decision_policy()
+        if score <= policy["SAFE_THRESHOLD"]:
             return "SAFE"
-        if score < 70:
+        if score < policy["PHISHING_THRESHOLD"]:
             return "SUSPICIOUS"
         return "PHISHING"
 
     def scan(self, url, force_visual=False):
         started = perf_counter()
+        policy = self.decision_policy()
         normalized_url = url.strip() if isinstance(url, str) else url
         if not normalized_url:
             raise ValueError("url must be a non-empty string")
@@ -57,7 +78,7 @@ class DecisionEngine:
         cached = cache.get_cached(normalized_url)
         if cached and "recommended_action" in cached and "features" in cached and (
             not force_visual or cached.get("force_visual")
-        ):
+        ) and cached.get("decision_policy") == policy:
             cached["cached"] = True
             cached["processing_path"] = ["cache_hit"]
             cached["scan_time_ms"] = round((perf_counter() - started) * 1000, 2)
@@ -73,7 +94,7 @@ class DecisionEngine:
         path = ["cache_miss", "db_miss", "L1_xgboost"]
         db_score = repository.get_db_score(normalized_url)
 
-        if (ml_score >= 95 or ml_score <= 5) and not force_visual:
+        if (ml_score >= policy["L1_HIGH_CONFIDENCE"] * 100 or ml_score <= policy["L1_LOW_CONFIDENCE"] * 100) and not force_visual:
             final_score = ml_score
             path.append("L1_confidence_gate")
             cnn_score = 0.0
@@ -136,5 +157,6 @@ class DecisionEngine:
             "processing_path": processing_path,
             "cached": False,
             "features": None,
+            "decision_policy": DecisionEngine.decision_policy(),
             "scan_time_ms": round((perf_counter() - started) * 1000, 2),
         }

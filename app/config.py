@@ -19,6 +19,8 @@ class Config:
     CACHE_TTL_SECONDS = 24 * 60 * 60
     L1_HIGH_CONFIDENCE = 0.95
     L1_LOW_CONFIDENCE = 0.05
+    # Provisional fusion thresholds: Phase 7's Layer 1-only study does not
+    # justify changing production fusion behavior. See benchmarks/results/phase7.
     SAFE_THRESHOLD = 30
     PHISHING_THRESHOLD = 70
     L1_MODEL_PATH = PROJECT_ROOT / "models" / "xgboost_calibrated.pkl"

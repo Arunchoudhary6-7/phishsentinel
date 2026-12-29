@@ -506,3 +506,18 @@ Chrome Extension           Web Dashboard
 ---
 
 *Next: Implementation Plan*
+
+## Phase 7 validation checkpoint — 2026-12-30
+
+Production verdict boundaries remain provisional: SAFE <= 30; SUSPICIOUS when
+30 < score < 70; PHISHING >= 70. Layer 1 gates remain <= 5 and >= 95. The engine
+now reads `SAFE_THRESHOLD`, `PHISHING_THRESHOLD`, `L1_LOW_CONFIDENCE` and
+`L1_HIGH_CONFIDENCE` from application configuration and refreshes cached
+decisions after a policy change; confirmed-threat overrides retain priority.
+
+A separate domain-disjoint Layer 1 candidate study proposed 4/39 on validation
+but failed its untouched-test false-SAFE constraint (3.50% vs a 3% study limit).
+Those values were not deployed and cannot be applied to the fusion score.
+Nine prepared context features are constant zero, and aligned labeled visual
+snapshots are unavailable, so final full-pipeline thresholds and future-domain
+validation remain open. See the [study report](../benchmarks/results/phase7/README.md).

@@ -1,7 +1,7 @@
 # ✅ PhishSentinel — Task Checklist
 
 > **Living document** — updated as work progresses  
-> **Last Updated**: 2026-11-19
+> **Last Updated**: 2026-12-30
 > **Reference**: [implementation_plan.md](./implementation_plan.md)
 
 ---
@@ -114,10 +114,15 @@
 - [x] Integration test: `tests/test_engine.py`
 
 ## Phase 7 — Threshold Tuning
+- [x] Audit raw/prepared label alignment and sampled training/runtime feature parity
+- [x] Run a separate candidate Layer 1 study with domain-disjoint train/calibration/validation/test partitions
+- [x] Plot held-out Layer 1 score distributions and record provisional validation-only threshold selection
+- [x] Wire verdict/confidence thresholds to configuration and invalidate cache on decision-policy changes
+- [x] Document failed candidate acceptance test and retain provisional production 30/70 defaults
 - [ ] Run full pipeline on held-out test set
-- [ ] Plot score distributions
-- [ ] Identify optimal verdict thresholds
-- [ ] Update `config.py` thresholds
+- [ ] Plot full-pipeline score distributions (requires independently labeled aligned screenshot/context evidence)
+- [ ] Identify final fusion verdict thresholds on validation and assess untouched test data
+- [ ] Apply validated `config.py` thresholds (candidate Layer 1-only 4/39 failed test constraints; NOT deployed)
 - [ ] Document final thresholds in `system_design.md`
 
 ## Phase 8 — Dashboard
@@ -157,7 +162,7 @@
 - [x] Python 3.14.8 `.venv` recreated and dependencies installed
 - [x] TensorFlow 2.22.0-rc0 imports successfully; native Windows CPU-only status confirmed
 - [x] Playwright browser runtime installed
-- [x] Full suite passing: 66 tests
+- [x] Full suite passing: 76 tests
 - [x] Shared-browser regression verification: cached metadata, actual feature inputs, bot consistency, screenshot failure messaging, and truthful runtime labels
 - [x] Chrome extension SAFE/SUSPICIOUS/PHISHING/API-unavailable flows manually validated
 - [x] Layer 2 unavailable-score fallback repaired and regression-tested

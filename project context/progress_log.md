@@ -408,8 +408,19 @@
 - Focused validation: Layer 3, Layer 4, and worker tests passed.
 - Full validation after the approved proposal work: **64 tests passed**.
 
+## 2026-12-30 — Phase 7 audit and threshold study
+
+- Started Phase 7 on `development/luna-continuation` with `training/phase7.py`.
+- Audited all 235,795 raw/prepared labels and checked 1,024 seeded rows against the current feature extractor: zero sampled feature mismatches. Nine context features are constant zero; their live enrichment is not validated by URL-only training metrics.
+- Trained a separate in-memory candidate with registered-domain-disjoint train/calibration/validation/test partitions (142,508 / 36,127 / 27,720 / 29,440 rows). Calibration freezes the fitted XGBoost model. All six pairwise domain overlaps are zero.
+- Selected Layer 1-only 4/39 boundaries on validation under an explicit 3% legitimate-block / 3% phishing-safe study policy. Untouched test: legitimate-block rate 2.51%, phishing-safe rate 3.50%, ROC-AUC 0.97319, Brier 0.04984. The candidate fails the phishing-safe limit; it is not deployed and test scores were not used to retune it.
+- Saved source hashes, environment versions, partition fingerprints, audit, three-way confusion matrices and interpretation in `benchmarks/results/phase7/`, with a standalone score-distribution PNG.
+- Repaired engine threshold configuration: verdict bounds and confidence gates now read configuration; cache reuse requires matching decision policy. Existing production defaults stay 30/70 and 5/95. No production model/reference/DB replacement and no target website fetches.
+- Full suite **76 passed**; editor diagnostics clean. Added domain leakage, invalid-input, threshold boundary, legacy-policy/cache and configured-gate regressions.
+- Full-pipeline and future-domain validation remain open: the local historical CSVs lack independently verified aligned screenshots/context snapshots and capture timestamps. See the study README for the evidence contract; do not substitute fabricated visual scores or call this a full-fusion evaluation.
+
 ### Current Next Actions
-- Tune SAFE/SUSPICIOUS/PHISHING thresholds using held-out and future-domain evaluation.
+- Build an independently labeled screenshot/context cohort, then tune full-fusion thresholds on validation and assess an untouched (ideally temporal) test cohort. Do not retune on the inspected Phase 7 test set.
 - Add a true automated end-to-end validation test with configured URLs.
 - Expand Layer 2 references from 9 usable platforms toward the design target of approximately 50.
 - Complete final documentation cleanup; Redis/live worker deployment remains optional.

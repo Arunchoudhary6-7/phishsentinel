@@ -349,3 +349,24 @@ docker rm phishsentinel-redis
 Certspotter fallback processing is available through the opt-in worker/job
 factories and never starts an external polling loop during normal Flask app
 startup.
+
+## 11. Phase 7 offline audit and threshold study
+
+From the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m training.phase7
+```
+
+This audits the local PhiUSIIL raw/prepared data, trains a separate candidate
+with domain-disjoint training/calibration/validation/test sets, and chooses
+Layer 1 thresholds on validation only. It does not fetch websites, modify the
+threat database, replace production models or apply thresholds. The report and
+plot are written to `benchmarks/results/phase7/` (existing study outputs are
+replaced on rerun). See the [checkpoint interpretation](benchmarks/results/phase7/README.md).
+
+The 2026-12-30 candidate failed its test false-SAFE constraint; production stays
+at 30/70. Full-fusion and temporal validation need independently labeled aligned
+screenshot/context captures. The Layer 1 result must not be used as a shortcut
+to claim full-pipeline validation. Do not change seeds or tune on the inspected
+test set; use new held-out evidence for subsequent model selection.

@@ -109,7 +109,16 @@
 - Redis scan-cache front and Certspotter fallback processing are now implemented as approved CONSIDER items, with graceful local fallback when Redis is unavailable.
 
 ## Next Action After Confirmation
-Next: tune verdict thresholds using held-out and future-domain data. Add a true automated end-to-end validation test, expand Layer 2 references, and complete final documentation. Keep the dashboard as a thin test harness.
+Next: build a provenance-recorded labeled screenshot/context cohort for full-fusion validation. Phase 7's offline candidate Layer 1 study is complete but cannot certify visual fusion or temporal generalization. Add end-to-end validation, expand Layer 2 references, and complete documentation. Keep the dashboard as a thin test harness.
+
+## Phase 7 checkpoint — 2026-12-30
+- Separate offline study: `python -m training.phase7`; report and interpretation in `benchmarks/results/phase7/`.
+- All 235,795 raw/prepared labels align; sampled feature parity is exact on 1,024 rows. Nine context features are constant zero in training; no evidence of useful learned context signals.
+- Domain-disjoint partitions: train 142,508 / calibration 36,127 / validation 27,720 / untouched test 29,440. All pairwise registered-domain overlaps are zero.
+- Validation proposed Layer 1-only SAFE <= 4 / PHISHING >= 39. Test legitimate-block rate 2.51%, phishing-to-SAFE rate 3.50% (fails declared 3% limit). No retuning on test; no production rollout.
+- Production remains 30/70 with 5/95 confidence gates. Engine now reads configuration and includes decision policy in cache validity; legacy policy-less cache entries refresh automatically.
+- No production model/reference/DB replacement and no target website fetches. Future-domain and full-pipeline claims require independently labeled, aligned capture evidence not present in the local CSVs.
+- Full suite: **76 passed**.
 
 ## Dataset Instructions
 - PhiUSIIL official page: https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset

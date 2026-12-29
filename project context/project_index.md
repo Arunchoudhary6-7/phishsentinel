@@ -1,7 +1,7 @@
 # 🛡️ PhishSentinel — Project Index
 
 > **Status**: 🟢 Implementation in progress — core layers complete
-> **Last Updated**: 2026-11-19
+> **Last Updated**: 2026-12-30
 > **Conversation**: [Active Session](conversation://80e5fa17-e887-4d83-a2b2-a3c5c0d097aa)
 
 ---
@@ -35,13 +35,14 @@
 - Brief to be provided in three parts: Introduction → Objectives → System Design
 - Agent suggestions and proposals will be flagged with 💡
 
-## ✅ Current Checkpoint — 2026-11-19
+## ✅ Current Checkpoint — 2026-12-30
 
-- Full suite: **66 tests passing**.
+- Full suite: **76 tests passing**.
 - Chrome extension flows manually validated against the running API.
 - Layer 2 unavailable fallback preserves strong Layer 1 verdicts.
 - Dashboard renders one synchronized URL input and Analyze action.
-- Remaining focus: threshold tuning, broader latency benchmarking, true end-to-end automation, reference expansion, and final documentation.
+- Phase 7 candidate Layer 1 study and plot complete; full-fusion evaluation needs labeled screenshot/context evidence. Candidate 4/39 failed test acceptance; provisional production 30/70 unchanged. See [study](../benchmarks/results/phase7/README.md).
+- Remaining focus: full-fusion/temporal validation, true end-to-end automation, reference expansion, and final documentation.
 
 ---
 

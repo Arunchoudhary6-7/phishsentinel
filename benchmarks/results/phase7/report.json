@@ -1,0 +1,275 @@
+{
+  "generated_at": "2026-12-29T19:47:10.339610+00:00",
+  "seed": 42,
+  "software": {
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "tldextract": "5.4.0"
+  },
+  "scope": "New candidate Layer 1 only; NOT a deployed-model or full-fusion evaluation",
+  "sources": {
+    "training\\datasets\\PhiUSIIL_Phishing_URL_Dataset.csv": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "training\\datasets\\phiusiil_layer1_features.csv": "786270d558fced865ec15be8511c6314775bb4db023baf2a42da5f368d478adb"
+  },
+  "feature_audit": {
+    "rows": 235795,
+    "row_label_alignment": true,
+    "parity_sample_size": 1024,
+    "parity_mismatches": {
+      "url_length": 0,
+      "dot_count": 0,
+      "hyphen_count": 0,
+      "subdomain_depth": 0,
+      "has_ip_address": 0,
+      "slash_count": 0,
+      "special_char_count": 0,
+      "url_entropy": 0,
+      "has_https": 0,
+      "suspicious_tld": 0,
+      "domain_age_days": 0,
+      "brand_in_subdomain": 0,
+      "brand_in_path": 0,
+      "redirect_count": 0,
+      "typosquatting_score": 0,
+      "tranco_rank": 0,
+      "external_link_count": 0,
+      "has_login_form": 0,
+      "favicon_external": 0,
+      "popup_count": 0,
+      "has_iframe": 0,
+      "right_click_disabled": 0
+    },
+    "constant_training_features": {
+      "domain_age_days": 0.0,
+      "redirect_count": 0.0,
+      "tranco_rank": 0.0,
+      "external_link_count": 0.0,
+      "has_login_form": 0.0,
+      "favicon_external": 0.0,
+      "popup_count": 0.0,
+      "has_iframe": 0.0,
+      "right_click_disabled": 0.0
+    },
+    "context_features": [
+      "domain_age_days",
+      "redirect_count",
+      "tranco_rank",
+      "external_link_count",
+      "has_login_form",
+      "favicon_external",
+      "popup_count",
+      "has_iframe",
+      "right_click_disabled"
+    ],
+    "controlled_probe_not_live_measurement": {
+      "domain_age_days": {
+        "training_default": 0,
+        "enriched": 365
+      },
+      "redirect_count": {
+        "training_default": 0,
+        "enriched": 2
+      },
+      "tranco_rank": {
+        "training_default": 0,
+        "enriched": 100
+      },
+      "has_iframe": {
+        "training_default": 0,
+        "enriched": 1
+      }
+    },
+    "warning": "Prepared training is URL-only; context features lack training variation. No visual snapshots are present."
+  },
+  "split_protocol": "Public-suffix registered-domain groups; separate train, isotonic calibration, threshold validation and untouched test",
+  "partitions": {
+    "train": {
+      "rows": 142508,
+      "domains": 118624,
+      "legitimate": 80662,
+      "phishing": 61846,
+      "row_indices_sha256": "e276491a6b193a151b84a8f6a398db6b46b0f225c86ecdb155eb0c6de4c52fa1"
+    },
+    "calibration": {
+      "rows": 36127,
+      "domains": 29657,
+      "legitimate": 20290,
+      "phishing": 15837,
+      "row_indices_sha256": "e33fa2d4d49286328e88b183473381d677ac71a1b77c26755ab2ed88cd38a699"
+    },
+    "validation": {
+      "rows": 27720,
+      "domains": 24714,
+      "legitimate": 17038,
+      "phishing": 10682,
+      "row_indices_sha256": "ceaa0956af4c26d41929f97ff0b880e8f09bcfb0dc3443234518d1784cf2d139"
+    },
+    "test": {
+      "rows": 29440,
+      "domains": 24714,
+      "legitimate": 16860,
+      "phishing": 12580,
+      "row_indices_sha256": "23ea4143bd80b65c839aa3c02bc3d2d9d67cf0afde80abeac1b75acbf1bb2d3f"
+    }
+  },
+  "pairwise_domain_overlap": {
+    "train/calibration": 0,
+    "train/validation": 0,
+    "train/test": 0,
+    "calibration/validation": 0,
+    "calibration/test": 0,
+    "validation/test": 0
+  },
+  "candidate_feature_importance": {
+    "url_length": 0.15003524720668793,
+    "dot_count": 0.04913222789764404,
+    "hyphen_count": 0.0425935834646225,
+    "subdomain_depth": 0.06131945922970772,
+    "has_ip_address": 0.0,
+    "slash_count": 0.018718164414167404,
+    "special_char_count": 0.0,
+    "url_entropy": 0.06159158796072006,
+    "has_https": 0.5808418989181519,
+    "suspicious_tld": 0.009059535339474678,
+    "domain_age_days": 0.0,
+    "brand_in_subdomain": 0.020228050649166107,
+    "brand_in_path": 0.0,
+    "redirect_count": 0.0,
+    "typosquatting_score": 0.006480262614786625,
+    "tranco_rank": 0.0,
+    "external_link_count": 0.0,
+    "has_login_form": 0.0,
+    "favicon_external": 0.0,
+    "popup_count": 0.0,
+    "has_iframe": 0.0,
+    "right_click_disabled": 0.0
+  },
+  "policy": {
+    "max_legitimate_block_rate": 0.03,
+    "max_phishing_safe_rate": 0.03,
+    "objective": "Maximize validation decisive coverage on an integer 0-100 grid; SUSPICIOUS is abstention"
+  },
+  "validation": {
+    "baseline": {
+      "samples": 27720,
+      "thresholds": {
+        "safe_max": 30,
+        "phishing_min": 70
+      },
+      "confusion_rows_legitimate_phishing_columns_safe_suspicious_phishing": [
+        [
+          16262,
+          690,
+          86
+        ],
+        [
+          818,
+          716,
+          9148
+        ]
+      ],
+      "false_positive_rate": 0.005047540791172673,
+      "false_safe_rate": 0.0765774199588092,
+      "phishing_block_recall": 0.8563939337202771,
+      "phishing_block_precision": 0.9906865930257743,
+      "suspicious_rate": 0.05072150072150072,
+      "decisive_coverage": 0.9492784992784993
+    },
+    "selected": {
+      "samples": 27720,
+      "thresholds": {
+        "safe_max": 4,
+        "phishing_min": 39
+      },
+      "confusion_rows_legitimate_phishing_columns_safe_suspicious_phishing": [
+        [
+          12249,
+          4365,
+          424
+        ],
+        [
+          315,
+          693,
+          9674
+        ]
+      ],
+      "false_positive_rate": 0.0248855499471769,
+      "false_safe_rate": 0.02948885976408912,
+      "phishing_block_recall": 0.9056356487549148,
+      "phishing_block_precision": 0.9580114874232522,
+      "suspicious_rate": 0.18246753246753247,
+      "decisive_coverage": 0.8175324675324676
+    }
+  },
+  "test": {
+    "baseline": {
+      "samples": 29440,
+      "thresholds": {
+        "safe_max": 30,
+        "phishing_min": 70
+      },
+      "confusion_rows_legitimate_phishing_columns_safe_suspicious_phishing": [
+        [
+          16079,
+          701,
+          80
+        ],
+        [
+          1183,
+          872,
+          10525
+        ]
+      ],
+      "false_positive_rate": 0.004744958481613286,
+      "false_safe_rate": 0.09403815580286169,
+      "phishing_block_recall": 0.8366454689984102,
+      "phishing_block_precision": 0.9924563884959925,
+      "suspicious_rate": 0.05343070652173913,
+      "decisive_coverage": 0.9465692934782609
+    },
+    "selected": {
+      "samples": 29440,
+      "thresholds": {
+        "safe_max": 4,
+        "phishing_min": 39
+      },
+      "confusion_rows_legitimate_phishing_columns_safe_suspicious_phishing": [
+        [
+          12154,
+          4282,
+          424
+        ],
+        [
+          440,
+          979,
+          11161
+        ]
+      ],
+      "false_positive_rate": 0.025148279952550416,
+      "false_safe_rate": 0.034976152623211444,
+      "phishing_block_recall": 0.8872019077901431,
+      "phishing_block_precision": 0.9634009495036685,
+      "suspicious_rate": 0.1787024456521739,
+      "decisive_coverage": 0.8212975543478261
+    },
+    "roc_auc": 0.9731862037880459,
+    "brier_score": 0.049843827474886006,
+    "selected_meets_study_constraints": false
+  },
+  "production_rollout": {
+    "approved": false,
+    "thresholds_unchanged": [
+      30,
+      70
+    ],
+    "blockers": [
+      "No labeled, aligned screenshot/DOM/WHOIS snapshots for full-pipeline fusion evaluation",
+      "Prepared context features are constant; URL-only performance is not 22-signal live validation",
+      "Current persisted model uses a different split; candidate study cannot certify that model",
+      "No independent timestamped future-domain cohort; this is a historical domain holdout, not temporal validation",
+      "Selected Layer 1 thresholds failed the untouched test error-rate constraint; do not retune on that test set"
+    ]
+  }
+}

@@ -128,3 +128,32 @@ def test_forced_visual_does_not_reuse_confidence_gated_cache():
         assert hit["cached"] is True
         assert hit["visual_analysis"] == fresh["visual_analysis"]
         assert hit["features"] == fresh["features"]
+
+
+def test_configured_thresholds_and_confidence_gates_are_used_and_invalidate_cache():
+    app = create_app(TestConfig)
+    with app.app_context():
+        engine = DecisionEngine(FakeClassifier(75), feature_loader=feature_loader)
+        first = engine.scan("https://policy.test")
+        assert first["verdict"] == "PHISHING"
+        app.config.update(SAFE_THRESHOLD=20, PHISHING_THRESHOLD=80)
+        fresh = engine.scan("https://policy.test")
+        assert fresh["cached"] is False
+        assert fresh["verdict"] == "SUSPICIOUS"
+        assert engine.scan("https://policy.test")["cached"] is True
+        assert engine.verdict_for(20) == "SAFE"
+        assert engine.verdict_for(20.01) == "SUSPICIOUS"
+        assert engine.verdict_for(80) == "PHISHING"
+        app.config.update(L1_HIGH_CONFIDENCE=0.7)
+        gated = engine.scan("https://gate-policy.test")
+        assert "L1_confidence_gate" in gated["processing_path"]
+
+
+def test_invalid_threshold_configuration_is_rejected():
+    import pytest
+
+    app = create_app(TestConfig)
+    with app.app_context():
+        app.config.update(SAFE_THRESHOLD=80, PHISHING_THRESHOLD=20)
+        with pytest.raises(ValueError, match="SAFE_THRESHOLD"):
+            DecisionEngine.verdict_for(50)
